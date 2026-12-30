@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAP 2027 — самая свежая музыка трепа</title>
+<style>
+:root{
+  --bg:#0d0716; --panel:#171025; --panel2:#1f1533;
+  --pink:#ff2d78; --purple:#8b5cf6; --blue:#38bdf8; --yellow:#ffd166;
+  --text:#f5f0ff; --muted:#b7a8d9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PT Sans",Arial,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(600px 400px at 10% 15%, rgba(255,45,120,.22), transparent 70%),
+    radial-gradient(700px 500px at 85% 30%, rgba(139,92,246,.25), transparent 70%),
+    radial-gradient(600px 500px at 50% 95%, rgba(56,189,248,.18), transparent 70%);}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(13,7,22,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header-container{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+header h1{font-size:26px;letter-spacing:2px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;transition:.25s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+/* intro */
+#intro{padding:70px 0 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.intro-content h2{font-size:clamp(60px,10vw,120px);line-height:.95;background:linear-gradient(90deg,var(--pink),var(--purple) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 25px rgba(139,92,246,.45))}
+.intro-content p{font-size:20px;color:var(--muted);margin-top:14px;max-width:46ch}
+.intro-content p b{color:var(--yellow)}
+.cta{margin-top:26px;display:inline-block;border:none;cursor:pointer;font-family:inherit;font-size:18px;font-weight:bold;color:#fff;padding:16px 34px;border-radius:14px;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 0 24px rgba(255,45,120,.45);transition:.25s}
+.cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 40px rgba(255,45,120,.7)}
+.goat-hero{position:relative;display:flex;justify-content:center}
+.goat-hero .goat-svg{width:min(320px,80%);animation:float 4s ease-in-out infinite}
+.note{position:absolute;font-size:30px;opacity:.85;animation:float 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.goat-hero .goat-svg,.note,.marquee-inner{animation:none!important}}
+
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);padding:12px 0;margin:30px 0}
+.marquee-inner{display:inline-block;white-space:nowrap;font-size:18px;font-weight:bold;letter-spacing:3px;color:var(--yellow);animation:scroll 18s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:50px 0}
+.sec-title{font-size:clamp(30px,5vw,44px);margin-bottom:8px;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{color:var(--muted);margin-bottom:32px;font-size:17px}
+
+/* beats */
+.anim-hide{opacity:0;transform:translateY(24px)}
+.beat-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.beat-item{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:opacity .5s,transform .5s,border-color .3s,box-shadow .3s}
+.beat-item:hover{transform:translateY(-5px);border-color:rgba(255,45,120,.5);box-shadow:0 12px 40px rgba(255,45,120,.18)}
+.beat-item::before{content:"";position:absolute;inset:0;background:radial-gradient(300px 160px at 90% 0%,rgba(139,92,246,.25),transparent 70%);pointer-events:none}
+.beat-cover{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;text-shadow:0 0 18px rgba(255,255,255,.5);background:linear-gradient(135deg,rgba(255,45,120,.35),rgba(139,92,246,.35))}
+.beat-item h3{font-size:22px}
+.badge{position:absolute;top:16px;right:16px;background:linear-gradient(90deg,var(--pink),var(--purple));color:#fff;font-size:12px;font-weight:bold;letter-spacing:1px;padding:5px 12px;border-radius:999px}
+.beat-meta{color:var(--muted);font-size:15px}
+.beat-item audio{width:100%;margin-top:2px}
+audio{filter:invert(.92) hue-rotate(180deg) saturate(.6)}
+.buy-button{border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:bold;color:#fff;padding:13px;border-radius:12px;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 0 18px rgba(255,45,120,.35);transition:.25s;margin-top:auto}
+.buy-button:hover{transform:scale(1.04);box-shadow:0 0 30px rgba(255,45,120,.65)}
+.beat-hint{color:var(--yellow);font-size:14px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.35);border-radius:10px;padding:10px 12px;line-height:1.4}
+.beat-ok{color:#7ef0a8;font-size:14px}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.why-card{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;transition:opacity .5s,transform .5s,border-color .3s}
+.why-card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.5)}
+.why-card .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;background:linear-gradient(135deg,rgba(255,45,120,.3),rgba(56,189,248,.3))}
+.why-card h3{font-size:18px;margin-bottom:8px}
+.why-card p{color:var(--muted);font-size:15px;line-height:1.45}
+
+/* howto */
+.steps{counter-reset:s;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.steps li{counter-increment:s;background:var(--panel2);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:24px;position:relative;transition:.3s}
+.steps li:hover{border-color:rgba(255,209,102,.5)}
+.steps li::before{content:counter(s);position:absolute;top:-16px;left:20px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;box-shadow:0 0 14px rgba(255,45,120,.5)}
+.steps h3{margin:6px 0 8px;font-size:19px}
+.steps p{color:var(--muted);font-size:15px;line-height:1.45}
+
+/* contacts */
+#contacts .contact-grid{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.contact-card{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:20px;padding:30px}
+.contact-line{display:flex;align-items:center;gap:14px;margin:18px 0;font-size:19px}
+.contact-line a{color:var(--text);text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.35);transition:.25s}
+.contact-line a:hover{color:var(--yellow);border-color:var(--yellow)}
+.contact-line .ic{width:42px;height:42px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,45,120,.3),rgba(139,92,246,.3))}
+@media(max-width:800px){#intro{grid-template-columns:1fr}#contacts .contact-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer{border-top:1px solid rgba(255,255,255,.09);padding:26px 0;margin-top:40px;display:flex;align-items:center;gap:14px;color:var(--muted)}
+footer .goat-svg{width:44px}
+
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(5,2,10,.78);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.modal-content{background:var(--panel);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:32px;max-width:460px;width:100%;position:relative;box-shadow:0 0 60px rgba(139,92,246,.35)}
+.modal-content h3{font-size:24px;margin-bottom:10px;background:linear-gradient(90deg,var(--pink),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.close{position:absolute;top:14px;right:18px;font-size:28px;color:var(--muted);cursor:pointer;transition:.2s}
+.close:hover{color:#fff}
+.payment-method{display:block;width:100%;text-align:left;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:17px;padding:14px 16px;border-radius:12px;margin:10px 0;cursor:pointer;transition:.25s}
+.payment-method:hover{border-color:var(--pink);background:rgba(255,45,120,.12);transform:translateX(4px)}
+.pay-confirm{width:100%;border:none;cursor:pointer;font-family:inherit;font-size:17px;font-weight:bold;color:#fff;padding:14px;border-radius:12px;margin-top:14px;background:linear-gradient(90deg,var(--pink),var(--purple));box-shadow:0 0 18px rgba(255,45,120,.35);transition:.25s}
+.pay-confirm:hover{box-shadow:0 0 30px rgba(255,45,120,.65)}
+.dl-link{display:inline-block;margin-top:14px;font-weight:bold;font-size:18px;color:var(--yellow);text-decoration:none;border:2px solid var(--yellow);padding:12px 26px;border-radius:12px;transition:.25s}
+.dl-link:hover{background:var(--yellow);color:#201500;box-shadow:0 0 26px rgba(255,209,102,.6)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="goat">
+      <!-- уши -->
+      <ellipse cx="58" cy="66" rx="16" ry="9" fill="#e8ddcf" stroke="#2b2233" stroke-width="3" transform="rotate(-25 58 66)"/>
+      <ellipse cx="142" cy="66" rx="16" ry="9" fill="#e8ddcf" stroke="#2b2233" stroke-width="3" transform="rotate(25 142 66)"/>
+      <!-- рога -->
+      <path d="M78 40 C70 14 46 10 40 24 C56 22 66 30 72 46 Z" fill="#c9a24b" stroke="#2b2233" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M122 40 C130 14 154 10 160 24 C144 22 134 30 128 46 Z" fill="#c9a24b" stroke="#2b2233" stroke-width="3" stroke-linejoin="round"/>
+      <!-- тело -->
+      <ellipse cx="100" cy="132" rx="46" ry="36" fill="#f3ede4" stroke="#2b2233" stroke-width="3"/>
+      <!-- ноги -->
+      <rect x="72" y="156" width="11" height="26" rx="5" fill="#f3ede4" stroke="#2b2233" stroke-width="3"/>
+      <rect x="117" y="156" width="11" height="26" rx="5" fill="#f3ede4" stroke="#2b2233" stroke-width="3"/>
+      <!-- хвост -->
+      <path d="M146 120 q14 -4 12 -18" fill="none" stroke="#2b2233" stroke-width="4" stroke-linecap="round"/>
+      <!-- борода -->
+      <path d="M92 88 q8 16 16 0 Z" fill="#c9a24b" stroke="#2b2233" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- голова -->
+      <ellipse cx="100" cy="66" rx="30" ry="26" fill="#f3ede4" stroke="#2b2233" stroke-width="3"/>
+      <!-- глаза -->
+      <circle cx="88" cy="62" r="4" fill="#2b2233"/>
+      <circle cx="112" cy="62" r="4" fill="#2b2233"/>
+      <circle cx="89.5" cy="60.5" r="1.3" fill="#fff"/>
+      <circle cx="113.5" cy="60.5" r="1.3" fill="#fff"/>
+      <!-- нос -->
+      <path d="M96 74 q4 4 8 0" fill="none" stroke="#2b2233" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- наушники -->
+      <path d="M72 56 q28 -34 56 0" fill="none" stroke="#ff2d78" stroke-width="7" stroke-linecap="round"/>
+      <rect x="58" y="52" width="16" height="26" rx="7" fill="#ff2d78" stroke="#2b2233" stroke-width="3"/>
+      <rect x="126" y="52" width="16" height="26" rx="7" fill="#ff2d78" stroke="#2b2233" stroke-width="3"/>
+    </g>
+    <g id="ic-bolt">
+      <path d="M13 2 L5 14 h6 l-2 8 8 -12 h-6 Z" fill="#ff2d78"/>
+    </g>
+    <g id="ic-wave">
+      <path d="M4 12 h3 v-8 h2 v16 h2 V4 h2 v10 h2 V8 h2 v6 h3" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="ic-shield">
+      <path d="M12 2 L21 6 v6 c0 5 -4 8.5 -9 10 -5 -1.5 -9 -5 -9 -10 V6 Z" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M8 12 l3 3 5 -6" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="ic-tag">
+      <path d="M3 12 V4 a1 1 0 0 1 1 -1 h8 l9 9 -9 9 Z" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="8" cy="8" r="1.8" fill="#ffd166"/>
+    </g>
+    <g id="ic-mail">
+      <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#ff2d78" stroke-width="2.5"/>
+      <path d="M4 7 l8 6 8 -6" fill="none" stroke="#ff2d78" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="ic-phone">
+      <path d="M6 3 h4 l2 5 -2.5 1.5 a11 11 0 0 0 5 5 L16 12 l5 2 v4 a2 2 0 0 1 -2 2 A16 16 0 0 1 4 5 a2 2 0 0 1 2 -2 Z" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap header-container">
+    <h1>TRAP2027</h1>
+    <nav>
+      <ul>
+        <li><a href="#beats">Биты</a></li>
+        <li><a href="#howto">Как купить</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="intro">
+    <div class="intro-content">
+      <h2>2027</h2>
+      <p>Самая свежая музыка трепа 2027 года</p>
+      <p>Эксклюзивные биты от автора — слушай, выбирай, скачивай</p>
+      <button class="cta" onclick="document.getElementById('beats').scrollIntoView({behavior:'smooth'})">Смотреть биты ↓</button>
+    </div>
+    <div class="goat-hero">
+      <span class="note" style="top:-6px;left:8%">♪</span>
+      <span class="note" style="bottom:12%;left:0;animation-delay:.8s">♫</span>
+      <span class="note" style="top:18%;right:4%;animation-delay:1.4s">♪</span>
+      <svg class="goat-svg" viewBox="0 0 200 190"><use href="#goat"/></svg>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-inner">ТРАП 2027 ✦ ГОД КОЗЫ ✦ НОВЫЕ БИТЫ ✦ ТРАП 2027 ✦ ГОД КОЗЫ ✦ НОВЫЕ БИТЫ ✦ ТРАП 2027 ✦ ГОД КОЗЫ ✦ НОВЫЕ БИТЫ ✦&nbsp;</div></div>
+
+  <section id="beats">
+    <h2 class="sec-title">Свежие биты</h2>
+    <p class="sec-sub">Послушай превью прямо здесь, потом жми «Купить»</p>
+    <div class="beat-container" id="beatContainer"></div>
+  </section>
+
+  <section id="why">
+    <h2 class="sec-title">Почему покупают здесь</h2>
+    <p class="sec-sub">Коротко и честно</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#ic-bolt"/></svg></div><h3>Мгновенная отдача</h3><p>Оплатил — и сразу скачиваешь бит, без ожиданий.</p></div>
+      <div class="why-card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#ic-wave"/></svg></div><h3>Свой звук</h3><p>Каждый бит сделан вручную — такого звука больше нигде нет.</p></div>
+      <div class="why-card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#ic-shield"/></svg></div><h3>Без регистрации</h3><p>Никаких аккаунтов и анкет: выбрал, оплатил, скачал.</p></div>
+      <div class="why-card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24"><use href="#ic-tag"/></svg></div><h3>Честная цена</h3><p>Цена видна сразу и не меняется на кассе. Никаких скрытых доплат.</p></div>
+    </div>
+  </section>
+
+  <section id="howto">
+    <h2 class="sec-title">Как купить</h2>
+    <p class="sec-sub">Три шага — и бит твой</p>
+    <ol class="steps">
+      <li><h3>Выбери бит</h3><p>Послушай превью в плеере на карточке и найди свой бит в списке.</p></li>
+      <li><h3>Оплати</h3><p>Нажми «Купить» и выбери удобный способ оплаты: карта, СБП или кошелёк.</p></li>
+      <li><h3>Скачай</h3><p>После оплаты откроется кнопка скачивания — забирай свой бит.</p></li>
+    </ol>
+  </section>
+
+  <section id="contacts">
+    <h2 class="sec-title">Связь с автором</h2>
+    <p class="sec-sub">Есть вопрос по биту или заказ? Пиши — отвечу быстро</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-line"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#ic-mail"/></svg></div><span>Почта: <a href="mailto:galinad714@gmail.com">galinad714@gmail.com</a></span></div>
+        <div class="contact-line"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24"><use href="#ic-phone"/></svg></div><span>Телефон: <a href="tel:+79910889163">+7 991 088-91-63</a></span></div>
+      </div>
+      <svg class="goat-svg" style="width:170px;animation:float 5s ease-in-out infinite" viewBox="0 0 200 190"><use href="#goat"/></svg>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="goat-svg" viewBox="0 0 200 190"><use href="#goat"/></svg>
+  <span>© 2027 TRAP2027 · Год козы · Все биты — от автора</span>
+</footer>
+
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" data-close="paymentModal">&times;</span>
+    <h3>Оплата</h3>
+    <p id="payBeatName" style="color:var(--muted);margin-bottom:12px"></p>
+    <p style="color:var(--muted)">Тестовый режим оплаты</p>
+    <button class="payment-method" data-pay="card">💳 Банковская карта</button>
+    <button class="payment-method" data-pay="sbp">🏦 СБП — по номеру телефона</button>
+    <button class="payment-method" data-pay="wallet">👛 Электронный кошелёк</button>
+    <button class="pay-confirm" id="payConfirm">Оплатить</button>
+  </div>
+</div>
+
+<div id="successModal" class="modal">
+  <div class="modal-content">
+    <span class="close" data-close="successModal">&times;</span>
+    <h3>Оплата прошла!</h3>
+    <p>Бит твой — можно скачивать.</p>
+    <a download id="downloadLink" class="dl-link" href="#">Скачать бит</a>
+    <p id="dlHint" class="beat-hint hidden" style="margin-top:14px"></p>
+  </div>
+</div>
+
+<script>
+const BEATS = [
+  {id:'beat-1', name:'под реп',   tag:'Треп · 140 BPM', price:499, cover:'♪'},
+  {id:'beat-2', name:'new', tag:'Треп · 130 BPM', price:499, cover:'♫'},
+  {id:'beat-3', name:'about 2027',  tag:'Треп · 145 BPM', price:499, cover:'♪', isNew:true}
+];
+const foundPaths = {};
+
+// поиск файла бита в нескольких возможных местах
+function probe(path){
+  return new Promise(resolve => {
+    const a = new Audio();
+    let done = false;
+    const ok = () => { if(!done){ done = true; a.src = ''; resolve(true); } };
+    const no = () => { if(!done){ done = true; resolve(false); } };
+    a.addEventListener('loadeddata', ok);
+    a.addEventListener('canplay', ok);
+    a.addEventListener('error', no);
+    a.preload = 'metadata';
+    a.src = encodeURI(path);
+    setTimeout(no, 4000);
+  });
+}
+async function findBeat(id){
+  const variants = [id + '.mp3.mp3', id + '.mp3', 'audio/' + id + '.mp3', 'beats/' + id + '.mp3'];
+  for(const v of variants){ if(await probe(v)) return v; }
+  return null;
+}
+
+function beatCard(b){
+  const card = document.createElement('div');
+  card.className = 'beat-item';
+  card.dataset.beat = b.id;
+  let html = '';
+  if(b.isNew) html += '<span class="badge">NEW</span>';
+  html += '<div class="beat-cover">' + b.cover + '</div>';
+  html += '<h3>' + b.name + '</h3>';
+  html += '<p class="beat-meta">' + b.tag + '</p>';
+  html += '<p class="beat-meta">Цена: <b style="color:var(--yellow)">' + b.price + ' ₽</b></p>';
+  html += '<div class="preview" data-for="' + b.id + '"></div>';
+  html += '<button class="buy-button" data-beat="' + b.id + '">Купить</button>';
+  card.innerHTML = html;
+  return card;
+}
+const container = document.getElementById('beatContainer');
+BEATS.forEach(b => container.appendChild(beatCard(b)));
+
+// ищем каждый бит и вставляем плеер предпрослушивания
+BEATS.forEach(async b => {
+  const slot = container.querySelector('.preview[data-for="' + b.id + '"]');
+  const path = await findBeat(b.id);
+  if(path){
+    foundPaths[b.id] = path;
+    slot.innerHTML = '<p class="beat-ok">✓ Бит найден — можно слушать и покупать</p>' +
+      '<audio controls preload="none"><source src="' + encodeURI(path) + '" type="audio/mpeg">Ваш браузер не поддерживает аудио.</audio>';
+  } else {
+    slot.innerHTML = '<p class="beat-hint">Файл бита не найден. Положи файл «' + b.id + '.mp3» рядом с этим сайтом — в ту же папку.</p>';
+  }
+});
+
+// выплывание блоков при прокрутке
+const animEls = document.querySelectorAll('.beat-item, .why-card');
+if('IntersectionObserver' in window){
+  animEls.forEach(el => el.classList.add('anim-hide'));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.remove('anim-hide'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  animEls.forEach(el => io.observe(el));
+  setTimeout(() => animEls.forEach(el => el.classList.remove('anim-hide')), 2000);
+}
+
+// модальные окна
+let currentBeat = null;
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.close').forEach(el => el.addEventListener('click', () => closeModal(el.dataset.close)));
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); }));
+
+document.querySelectorAll('.buy-button').forEach(btn => btn.addEventListener('click', () => {
+  currentBeat = btn.dataset.beat;
+  const b = BEATS.find(x => x.id === currentBeat);
+  document.getElementById('payBeatName').textContent = 'Бит: ' + b.name + ' — ' + b.price + ' ₽';
+  openModal('paymentModal');
+}));
+
+document.querySelectorAll('.payment-method').forEach(el => el.addEventListener('click', () => {
+  document.querySelectorAll('.payment-method').forEach(m => m.style.borderColor = '');
+  el.style.borderColor = 'var(--pink)';
+}));
+
+document.getElementById('payConfirm').addEventListener('click', () => {
+  closeModal('paymentModal');
+  const link = document.getElementById('downloadLink');
+  const hint = document.getElementById('dlHint');
+  const path = foundPaths[currentBeat];
+  if(path){
+    link.classList.remove('hidden');
+    hint.classList.add('hidden');
+    link.href = encodeURI(path);
+    link.setAttribute('download', currentBeat + '.mp3');
+  } else {
+    link.classList.add('hidden');
+    hint.classList.remove('hidden');
+    hint.textContent = 'Файл бита не найден: проверь, что файл «' + currentBeat + '.mp3» лежит в одной папке с сайтом, и обнови страницу.';
+  }
+  openModal('successModal');
+});
+</script>
+</body>
+</html>
